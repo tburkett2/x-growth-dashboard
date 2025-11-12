@@ -395,7 +395,8 @@ const GROWTH_TIPS = [
 ];
 app.get('/api/tips', (_, res) => res.json({ tips: GROWTH_TIPS }));
 
-// Optional: simple "task runner" you can ping daily (UptimeRobot) to snapshot followers
+// Optional: simple "task runner" you can ping daily (UptimeRobot) to snapshot followers.
+// Requires an active session cookie; unauthenticated pings skip work but keep uptime checks happy.
 app.get('/tasks/run', async (req, res) => {
     try {
         const uid = req.session?.uid;
